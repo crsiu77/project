@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Service</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      padding: 10px 30px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Left Logo + Text */
+    .navbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .navbar-left img {
+      width: 40px;
+      height: 40px;
+    }
+
+    .navbar-left span {
+      font-weight: bold;
+      font-size: 16px;
+      color: #0a3d2f;
+    }
+
+    /* Right Side Items */
+    .navbar-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .icon-box {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #eaf7ed;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+
+    .icon-box.heart {
+      color: rgb(255, 0, 0);
+    }
+
+    .icon-box.coin {
+      color: goldenrod;
+    }
+
+    .copy-btn {
+      background: #00c853;
+      color: white;
+      border: none;
+      padding: 7px 15px;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: #00a844;
+    }
+
+    /* Gradient Banner */
+    .banner {
+      background:radial-gradient(circle,rgba(20, 89, 20, 1) 0%, rgba(12, 46, 12, 1) 100%);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .banner img {
+      width: 70px;
+      margin-bottom: 15px;
+    }
+
+    .banner h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .banner p {
+      margin-top: 8px;
+      font-size: 14px;
+    }
+    
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #e8f9ef;
+    }
+
+    .main-container {
+      display: flex;
+      padding: 20px;
+      gap: 20px;
+    }
+
+    /* Left: Cards Grid */
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      flex: 3;
+    }
+
+    /* Right: Call History */
+    .call-history {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+      height: fit-content;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      flex: 1;
+    }
+
+    .call-history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .call-history .clear {
+      background: #20c997;
+      border: none;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-item {
+      background: #f7f7f7;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Card Style */
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    /* Icon Placeholder */
+    .icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #ffc9c9;
+    }
+
+    .icon.police {
+      background: #cce5ff;
+    }
+
+    .icon.fire {
+      background: #ffd6cc;
+    }
+
+    .icon.ambulance {
+      background: #ffe4ec;
+    }
+
+    .card-title {
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .card-subtitle {
+      color: #555;
+      font-size: 13px;
+    }
+
+    .card-number {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .card-tag {
+      background-color: #eee;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 15px;
+      width: fit-content;
+      color: #333;
+    }
+
+    .card-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .copy, .call {
+      flex: 1;
+      padding: 8px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .copy {
+      background-color: #f1f1f1;
+    }
+
+    .call {
+      background-color: #28a745;
+      color: white;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <!-- Left -->
+    <div class="navbar-left">
+      <img src="assets/logo.png" alt="">
+      <span>Emergency Service</span>
+    </div>
+
+    <!-- Right -->
+    <div class="navbar-right">
+      <div class="icon-box heart">0 ❤️</div>
+      <div class="icon-box coin">100 🪙</div>
+      <button class="copy-btn">2 Copy</button>
+    </div>
+  </div>
+
+  <!-- Gradient Banner -->
+  <div class="banner">
+    <img src="assets/logo.png" alt="">
+    <h1>Emergency Service Directory</h1>
+    <p>Government Emergency Services at Your Fingertip – A Project by Government of the People's Republic of Bangladesh</p>
+  </div>
+   <div class="main-container">
+    <div class="card-container">
+      <!-- Card 1 -->
+      <div class="card">
+        <div class="icon emergency"></div>
+        <div class="card-title">National Emergency Number</div>
+        <div class="card-subtitle">National Emergency</div>
+        <div class="card-number">999</div>
+        <div class="card-tag">All</div>
+        <div class="card-buttons">
+          <button class="copy">📋 Copy</button>
+          <button class="call">📞 Call</button>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card">
+        <div class="icon police"></div>
+        <div class="card-title">Police Helpline Number</div>
+        <div class="card-subtitle">Police</div>
+        <div class="card-number">999</div>
+        <div class="card-tag">Police</div>
+        <div class="card-buttons">
+          <button class="copy">📋 Copy</button>
+          <button class="call">📞 Call</button>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card">
+        <div class="icon fire"></div>
+        <div class="card-title">Fire Service Number</div>
+        <div class="card-subtitle">Fire Service</div>
+        <div class="card-number">999</div>
+        <div class="card-tag">Fire</div>
+        <div class="card-buttons">
+          <button class="copy">📋 Copy</button>
+          <button class="call">📞 Call</button>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="card">
+        <div class="icon ambulance"></div>
+        <div class="card-title">Ambulance Service</div>
+        <div class="card-subtitle">Ambulance</div>
+        <div class="card-number">1994–999999</div>
+        <div class="card-tag">Health</div>
+        <div class="card-buttons">
+          <button class="copy">📋 Copy</button>
+          <button class="call">📞 Call</button>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="card">
+        <div class="icon emergency"></div>
+        <div class="card-title">Women & Child Helpline</div>
+        <div class="card-subtitle">Women & Child Helpline</div>
+        <div class="card-number">109</div>
+        <div class="card-tag">Help</div>
+        <div class="card-buttons">
+          <button class="copy">📋 Copy</button>
+          <button class="call">📞 Call</button>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="card">
+        <div class="icon emergency"></div>
+        <div class="card-title">Anti-Corruption Helpline</div>
+        <div class="card-subtitle">Anti-Corruption</div>
+        <div class="card-number">106</div>
+        <div class="card-tag">Govt.</div>
+        <div class="card-buttons">
+          <button class="copy">📋 Copy</button>
+          <button class="call">📞 Call</button>
+        </div>
+      </div>
+
+      <!-- Card 7 -->
+      <div class="card">
+        <div class="icon emergency"></div>
+        <div class="card-title">Electricity Helpline</div>
+        <div class="card-subtitle">Electricity Outage</div>
+        <div class="card-number">16216</div>
+        <div class="card-tag">Electricity</div>
+        <div class="card-buttons">
+          <button class="copy">📋 Copy</button>
+          <button class="call">📞 Call</button>
+        </div>
+      </div>
+
+      <!-- Card 8 -->
+      <div class="card">
+        <div class="icon emergency"></div>
+        <div class="card-title">Brac Helpline</div>
+        <div class="card-subtitle">Brac</div>
+        <div class="card-number">16445</div>
+        <div class="card-tag">NGO</div>
+        <div class="card-buttons">
+          <button class="copy">📋 Copy</button>
+          <button class="call">📞 Call</button>
+        </div>
+      </div>
+
+      <!-- Card 9 -->
+      <div class="card">
+        <div class="icon emergency"></div>
+        <div class="card-title">Bangladesh Railway Helpline</div>
+        <div class="card-subtitle">Bangladesh Railway</div>
+        <div class="card-number">163</div>
+        <div class="card-tag">Travel</div>
+        <div class="card-buttons">
+          <button class="copy">📋 Copy</button>
+          <button class="call">📞 Call</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Call History -->
+    <div class="call-history">
+      <div class="call-history-header">
+        <h3>📞 Call History</h3>
+        <button class="clear">Clear</button>
+      </div>
+      <div class="history-list">
+        <div class="history-item">
+          <div>Fire Service Number</div>
+          <span>11:36:58 AM</span>
+        </div>
+        <div class="history-item">
+          <div>National Emergency Number</div>
+          <span>11:36:58 AM</span>
+        </div>
+        <div class="history-item">
+          <div>Fire Service Number</div>
+          <span>11:36:58 AM</span>
+        </div>
+        <div class="history-item">
+          <div>Bangladesh Railway Helpline</div>
+          <span>11:36:58 AM</span>
+        </div>
+        <div class="history-item">
+          <div>Fire Service Number</div>
+          <span>11:36:58 AM</span>
+        </div>
+        <div class="history-item">
+          <div>Anti-Corruption Helpline</div>
+          <span>11:36:58 AM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</body>
+</html>
